@@ -15,7 +15,7 @@ if (-not $Version) {
     if (Test-Path $versionFile) {
         $Version = (Get-Content $versionFile -Raw).Trim()
     } else {
-        $Version = "1.0.1"
+        $Version = "1.0.2"
     }
 }
 

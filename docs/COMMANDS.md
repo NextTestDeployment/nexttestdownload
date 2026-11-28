@@ -135,13 +135,15 @@ Names are case-insensitive. The runner also normalizes whitespace, `_`, and `-` 
 
 | Action | Required fields | Behavior |
 |---|---|---|
-| `openBrowserChrome` | `value`: optional URL | Opens Chrome; navigates when the value is a URL. |
-| `openBrowserFirefox` | `value`: optional URL | Opens Firefox; navigates when the value is a URL. |
-| `openBrowserEdge` | `value`: optional URL | Opens Edge; navigates when the value is a URL. |
-| `enterUrl` | `value`: URL | Navigates the current browser; opens a session if needed. |
+| `openBrowserChrome` | `value`: optional URL | Opens Chrome (or opens a new tab in the running browser window if already open, preserving existing tabs); navigates when the value is a URL. |
+| `openBrowserFirefox` | `value`: optional URL | Opens Firefox (or opens a new tab in the running browser window if already open, preserving existing tabs); navigates when the value is a URL. |
+| `openBrowserEdge` | `value`: optional URL | Opens Edge (or opens a new tab in the running browser window if already open, preserving existing tabs); navigates when the value is a URL. |
+| `openBrowser`, `open` | `value`: optional URL | Opens default browser session (or opens a new tab in running browser preserving existing tabs). |
+| `StartNewBrowser` | none | In `NEW_TAB` mode opens a new tab in the running browser; in `NEW_WINDOW` mode opens a new window. |
+| `enterUrl`, `navigate`, `gotoUrl` | `value`: URL | Navigates the current browser; opens a session or tab if needed. |
 | `refresh` | none | Reloads current page. |
 | `browserBack`, `browserForward` | none | Browser history navigation. |
-| `closeBrowser` | none | Closes the current browser session. |
+| `closeBrowser`, `close` | none | Closes the current browser session. When browser was already running, closes only the suite-created tab and returns focus to the original working tab without terminating the browser. |
 | `click`, `doubleClick`, `contextClick` | `locatorType`, `locatorTypeValue` | Clicks a located element. |
 | `sendKeys` | locator + `value` | Types the value into a located element. Auto-decrypts `ENC:GCM:...` tokens if encountered. |
 | `clearAndSendKeys` | locator + `value` | Clears then types. Auto-decrypts `ENC:GCM:...` tokens if encountered. |

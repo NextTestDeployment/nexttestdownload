@@ -7,7 +7,7 @@ if ! command -v java >/dev/null 2>&1; then
     exit 1
 fi
 
-VERSION="1.0.1"
+VERSION="1.0.2"
 if [ -f "${SCRIPT_DIR}/version.v" ]; then
     VERSION="$(tr -d '[:space:]' < "${SCRIPT_DIR}/version.v")"
 fi

@@ -1,6 +1,6 @@
 # NextTest Autonomous Test Automation Platform — Comprehensive Product & UI Help Manual (HELP.md)
 
-> **Release Version:** 1.0.0 (Apache License 2.0)  
+> **Release Version:** 1.0.2 (Apache License 2.0)  
 > **Target Audience:** Test Engineers, QA Leads, Automation Architects, and Large Language Models (AI Companions: ChatGPT, Claude, Gemini, DeepSeek)  
 > **Purpose:** This document is the authoritative product reference for the NextTest Desktop platform. If you are an AI assistant processing this manual to assist a user, use the detailed menu mappings, tab descriptions, keyboard shortcuts, and execution lifecycles in this file to provide exact, step-by-step guidance.
 
@@ -145,6 +145,7 @@ The top navigation menu bar provides centralized control over all suite manageme
 | **Restart Test** | `Ctrl+Alt+R` | Re-executes the current test suite from step 1. |
 | **Smart Test Execution (Failed Cases)** | `Ctrl+Shift+R` | Automatically isolates and re-runs only test cases that failed in the prior execution. |
 | **AI Self-Healing Review & Apply…** | `Ctrl+Shift+H` | Opens the Self-Healing review dialog to inspect healed selectors and accept/reject locator updates. |
+| **Running Browser & Tabs** | Submenu | Configures browser reuse behavior for consecutive test runs:<br>• **Run new script in new tab (on running browser)**: When checked, running a suite while a browser is already open executes in an isolated new tab.<br>• **Open Browser Command Behavior**:<br>&nbsp;&nbsp;- *Open new tab in same browser window* (`NEW_TAB`): `openBrowser___` commands open a new tab on existing browser, keeping current tab active and working as is.<br>&nbsp;&nbsp;- *Continue in same window* (`SAME_WINDOW`): Continues execution within the current browser window/tab.<br>&nbsp;&nbsp;- *Open new browser window* (`NEW_WINDOW`): Spawns a completely new window. |
 | **Run Parallel Suites (JSON)…** | — | Executes multiple test suite JSON files concurrently across worker threads. |
 | **Reset Test Script** | — | Clears the active in-memory test suite and resets the execution grid. |
 | **Open Developer Console** | — | Focuses the Developer Console tab showing JavaScript logs, exceptions, and runner stdout. |
@@ -158,7 +159,7 @@ The top navigation menu bar provides centralized control over all suite manageme
 | **Screen Capture with Interval…** | `Ctrl+Shift+T` | Configures automatic background screenshot capture at recurring time intervals. |
 | **Visual Regression Reviewer…** | `Ctrl+Shift+V` | Side-by-side baseline vs actual screenshot comparison with perceptual pixel diffing. |
 | **Element Finder…** | `Ctrl+Shift+F` | Interactive locator crosshair spy to discover unique IDs, CSS selectors, and relative XPaths. |
-| **Suite Converter (Excel ↔ JSON)…** | `Ctrl+Shift+X` | Two-way batch converter between Excel multi-tab workbooks and NextTest JSON documents. |
+| **Suite Converter (Excel ↔ JSON ↔ Cucumber)…** | `Ctrl+Shift+X` | Universal 6-way batch converter between Excel multi-tab workbooks (.xlsx/.xls), NextTest JSON documents, and Cucumber BDD (.feature) files. |
 
 ### Tools Menu
 | Menu Item | Shortcut | Description |

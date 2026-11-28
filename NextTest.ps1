@@ -6,7 +6,7 @@ $scriptDir = $PSScriptRoot
 if (-not $scriptDir) { $scriptDir = Get-Location }
 
 $versionFile = Join-Path $scriptDir "version.v"
-$version = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim() } else { "1.0.1" }
+$version = if (Test-Path $versionFile) { (Get-Content $versionFile -Raw).Trim() } else { "1.0.2" }
 
 $targetJar = Join-Path $scriptDir "nexttest-desktop-v$version.jar"
 $aliasJar = Join-Path $scriptDir "nexttest-desktop.jar"

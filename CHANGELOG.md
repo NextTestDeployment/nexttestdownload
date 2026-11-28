@@ -6,6 +6,39 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.0.2] - 2026-11-28
+
+### Added
+- **Browser Window Reuse & New Tab Execution**:
+  - Added option to execute new test scripts/suites in a new tab within an already running browser window instead of relaunching or closing the existing browser.
+  - **Active Working Tab Isolation ("Work As Is")**: When `openBrowser___` (e.g. `openbrowser`, `openbrowserChrome`, `openbrowserEdge`, `openbrowserFirefox`, `openchrome`, `openfirefox`, `openedge`, `openurl`, `open`) is encountered in a test suite while a browser session is already active:
+    - Automatically opens a new tab (`WindowType.TAB` / `newPage()`) for the suite to run in.
+    - Preserves the user's initial active tab, URL, and state untouched ("works as is").
+    - If the suite includes `closebrowser` / `quitbrowser` / `close` or finishes execution, only suite-created tabs are closed, focus cleanly switches back to the user's original tab, and the overall browser is prevented from quitting.
+  - **Configurable Browser Reuse Modes**:
+    - `NEW_TAB` (Default): Open new tab in existing browser window on new script runs or `openBrowser___` commands.
+    - `SAME_WINDOW`: Continue script execution directly within the current browser window/tab.
+    - `NEW_WINDOW`: Open an isolated new browser window.
+  - **Settings & UI Controls**:
+    - Configurable in `File ➔ Test Settings` dialog with persistent preferences (`nexttest.runner.runScriptInNewTab` and `nexttest.runner.browserReuseMode`).
+    - Added quick-toggle menu item `Runner ➔ Run New Script in New Tab` and radio group under `Runner ➔ Browser Reuse Mode`.
+  - **Full Dual-Engine Support**: Seamlessly supported across both Selenium WebDriver and Microsoft Playwright engines.
+- **Bi-Directional Cucumber BDD (Excel ↔ JSON ↔ Cucumber .feature)**:
+  - Added complete 6-way suite format conversion across Excel (`.xlsx`, `.xls`), JSON (`.json`), and Cucumber BDD (`.feature`):
+    - **Cucumber ➔ Excel**: Compiles Gherkin Feature, Scenarios, and Background into a styled multi-tab Excel workbook.
+    - **Cucumber ➔ JSON**: Compiles Gherkin steps into an executable NextTest JSON suite.
+    - **Excel ➔ Cucumber**: Reverse-compiles Excel test cases and steps into structured Gherkin Given-When-Then features.
+    - **JSON ➔ Cucumber**: Exports JSON suites into human-readable Cucumber BDD feature files.
+  - **Enhanced Suite Converter Dialog (`Ctrl+Shift+X`)**:
+    - Upgraded from 2-way (Excel ↔ JSON) to full 6-way tabbed converter (`Excel ➔ JSON`, `JSON ➔ Excel`, `Cucumber ➔ Excel`, `Cucumber ➔ JSON`, `Excel ➔ Cucumber`, `JSON ➔ Cucumber`).
+    - Integrated with auto-loading into NextTest workspace and live conversion summaries.
+  - **Cucumber BDD Studio Enhancements**:
+    - Added 1-click **Export to JSON**, **Export to Excel**, and **Import from Excel / JSON** directly in the BDD Feature Editor toolbar.
+  - **Native .feature Loading**:
+    - `TestSuiteLoader` natively supports `.feature` files; users can open and execute Cucumber BDD features directly in GUI and CI/CD.
+  - **Headless CLI `--convert` Command**:
+    - CLI command `java -jar nexttest-desktop.jar --convert <source> <target>` converts any format to any format headlessly in CI/CD pipelines.
+
 ## [1.0.0] - 2026-11-09
 
 ### Added
