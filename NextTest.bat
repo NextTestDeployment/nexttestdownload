@@ -28,12 +28,15 @@ if exist "!TARGET_JAR!" (
 ) else if exist "!ALIAS_JAR!" (
     set "EXEC_JAR=!ALIAS_JAR!"
 ) else (
-    echo [INFO] First run: Assembling nexttest-desktop-v!VERSION!.jar from 30MB chunks...
-    if exist "%~dp0merge-chunks.ps1" (
-        powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0merge-chunks.ps1"
+    echo [INFO] First run: Assembling nexttest-desktop-v!VERSION!.jar from 30MB chunks using native Windows copy...
+    if exist "%~dp0chunks\nexttest-desktop-v!VERSION!.part01" (
+        copy /b "%~dp0chunks\nexttest-desktop-v!VERSION!.part*" "!TARGET_JAR!" >nul
+    ) else if exist "%~dp0chunks\nexttest-desktop-*.part01" (
+        copy /b "%~dp0chunks\nexttest-desktop-*.part*" "!TARGET_JAR!" >nul
     ) else if exist "%~dp0merge-chunks.bat" (
         call "%~dp0merge-chunks.bat"
     )
+    if exist "!TARGET_JAR!" copy /y "!TARGET_JAR!" "!ALIAS_JAR!" >nul
     if not exist "!TARGET_JAR!" (
         echo [ERROR] Failed to assemble binary chunks!
         pause
