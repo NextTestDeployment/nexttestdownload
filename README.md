@@ -11,6 +11,9 @@ NextTest is an autonomous, AI-assisted, cross-platform test automation platform 
 - `nexttest.sh` - Linux/macOS bash launcher with auto-merge check.
 - `split-chunks.bat` / `split-chunks.ps1` - Standalone binary chunk splitter utility.
 - `merge-chunks.bat` / `merge-chunks.ps1` - Standalone binary chunk merger utility.
+- `Create-Desktop-Shortcut.bat` / `Create-Desktop-Shortcut.ps1` - 1-click desktop shortcut creator with official NextTest app icon.
+- `nexttest-desktop.ico` / `nexttest-desktop.png` - Official high-resolution Windows 11/macOS app tile icon (16x16 to 256x256).
+- `nexttest.ico` / `nexttest.png` - Official high-resolution transparent brand emblem icon (16x16 to 256x256).
 - `docs/` - Complete documentation directory containing:
   - `docs/HELP.md` - Comprehensive Product & UI navigation manual detailing all menus, tabs, panels, and shortcuts.
   - `docs/COMMANDS.md` - Master catalog and AI authoring grounding for all 214 implemented commands, locators, and syntax rules.
