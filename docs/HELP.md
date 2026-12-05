@@ -407,7 +407,7 @@ An integrated, searchable offline documentation browser rendering Markdown guide
 Accessible via **File ➔ Create Multi-Suite / Merge Files…**, **Test Runner ➔ Multi-Suite Builder & Batch Runner…**, or **Workbenches ➔ Multi-Suite Builder & Batch Studio…** (Shortcut: `Ctrl+Shift+U`).
 - **Multi-File & Folder Selection**: Multi-select `.json`, `.xlsx`, `.xls`, and `.feature` files (`Ctrl+Click` / `Shift+Click`) or scan an entire folder (automatically skipping helper locator/data JSON files and Excel lock files). Reorder suites with **Up / Down** and toggle **Include** checkboxes.
 - **Mode 1 — Master Batch Runner (Suite-of-Suites, Recommended for Running Multiple Suites)**:
-  - Creates a reusable batch/parallel JSON config (`master-batch-config.json`) supporting **Sequential (`threads: 1`)** or **Parallel (`threads: 2..16`)** execution, browser selection, headless mode, and aggregated HTML report output.
+  - Creates a reusable batch/parallel JSON config (`master-batch-config.json`) supporting **Sequential (`threads: 1`)** or **Parallel (`threads: 2..16`)** execution, browser selection, headless mode, **Keep browser open after suites finish (Desktop only)** (so you can continue working in the browser after non-headless multi-suite runs; also configurable in **Test Runner ➔ Running Browser & Tabs** and **File ➔ Test Settings**), and aggregated HTML report output.
   - Supports mixed platforms, engines (Selenium & Playwright), and file formats cleanly because each child suite executes with its own isolated dataset and locators.
   - Click **▶ Save & Run All Suites Now** to immediately execute all selected suites and inspect the combined HTML report.
 - **Mode 2 — Merge into Single Unified Suite (`.json` / `.xlsx`)**:
