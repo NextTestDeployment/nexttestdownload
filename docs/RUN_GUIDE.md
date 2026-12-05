@@ -94,11 +94,11 @@ java -jar nexttest-desktop.jar --run sample-application/scenarios/01-admin-stude
 java -jar nexttest-desktop.jar --record Chrome http://127.0.0.1:3100 --output my-recorded-suite.json
 ```
 
-#### 5. Running Parallel Suites from GUI
+#### 5. Running Parallel & Multi-Suite Batches from GUI
 1. Open NextTest.
 2. Go to menu `🧪 Test Runner → ⚡ Run Parallel Suites (JSON)…` (if you already have a config file).
-3. Or use `📦 Multi-Suite Builder & Batch Runner…` (`Ctrl+Shift+U` or `File → Create Multi-Suite / Merge Files…`) to visually multi-select `.json`, `.xlsx`, `.xls`, or `.feature` files (or an entire folder), reorder them, choose **Sequential (`1` thread)** or **Parallel (`2..16` threads)**, optionally tick **Keep browser open after suites finish (Desktop only)** (also under `Test Runner → Running Browser & Tabs` and `File → Test Settings`), and click **▶ Save & Run All Suites Now** — or switch to **Merge into Single Unified Suite** to combine them into one `.json` or `.xlsx` suite.
-4. The runner executes in the background, logs progress in the **Developer Console**, and pops up an execution summary dialog with a direct button to open the HTML report in your browser.
+3. Or use `📦 Multi-Suite Builder & Batch Runner…` (`Ctrl+Shift+U` or `File → Create Multi-Suite / Merge Files…`) to visually multi-select `.json`, `.xlsx`, `.xls`, or `.feature` files (or an entire folder), reorder them, cherry-pick individual cases (`🔍 Pick Cases…`), select an **Environment Profile** and **Tags**, optionally tick **Keep browser open after suites finish (Desktop only)**, and click **▶ Save & Run All Suites Now** (live progress streams into the **⚡ Batch Runner** tab with **⏹ Stop Batch** and **🎯 Rerun Failed Suites**) — or click **⏰ Schedule Batch…** or **Merge into Single Unified Suite**.
+4. You can also filter cases by tag (`--tags`, `--exclude-tags`) and apply environment profiles (`--env`) directly from CLI.
 
 ---
 

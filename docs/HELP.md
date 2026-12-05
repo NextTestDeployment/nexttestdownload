@@ -405,14 +405,19 @@ An integrated, searchable offline documentation browser rendering Markdown guide
 
 ### Multi-Suite Builder & Batch Studio
 Accessible via **File ➔ Create Multi-Suite / Merge Files…**, **Test Runner ➔ Multi-Suite Builder & Batch Runner…**, or **Workbenches ➔ Multi-Suite Builder & Batch Studio…** (Shortcut: `Ctrl+Shift+U`).
-- **Multi-File & Folder Selection**: Multi-select `.json`, `.xlsx`, `.xls`, and `.feature` files (`Ctrl+Click` / `Shift+Click`) or scan an entire folder (automatically skipping helper locator/data JSON files and Excel lock files). Reorder suites with **Up / Down** and toggle **Include** checkboxes.
+- **Multi-File & Folder Selection & Case Cherry-Picking**: Multi-select `.json`, `.xlsx`, `.xls`, and `.feature` files (`Ctrl+Click` / `Shift+Click`) or scan an entire folder (automatically skipping helper locator/data JSON files and Excel lock files). Reorder suites with **Up / Down**, toggle **Include** checkboxes, or click **🔍 Pick Cases…** (or double-click a row) to cherry-pick specific test cases from any suite before merging.
 - **Mode 1 — Master Batch Runner (Suite-of-Suites, Recommended for Running Multiple Suites)**:
-  - Creates a reusable batch/parallel JSON config (`master-batch-config.json`) supporting **Sequential (`threads: 1`)** or **Parallel (`threads: 2..16`)** execution, browser selection, headless mode, **Keep browser open after suites finish (Desktop only)** (so you can continue working in the browser after non-headless multi-suite runs; also configurable in **Test Runner ➔ Running Browser & Tabs** and **File ➔ Test Settings**), and aggregated HTML report output.
+  - Creates a reusable batch/parallel JSON config (`master-batch-config.json`) supporting **Sequential (`threads: 1`)** or **Parallel (`threads: 2..16`)** execution, browser selection, headless mode, **Environment Profile** (`DEV` / `QA` / `STAGING` / `PROD`), **Include / Exclude Tags**, **Keep browser open after suites finish (Desktop only)** (also configurable in **Test Runner ➔ Running Browser & Tabs** and **File ➔ Test Settings**), and aggregated HTML report output.
   - Supports mixed platforms, engines (Selenium & Playwright), and file formats cleanly because each child suite executes with its own isolated dataset and locators.
-  - Click **▶ Save & Run All Suites Now** to immediately execute all selected suites and inspect the combined HTML report.
+  - Click **▶ Save & Run All Suites Now** to stream live per-suite progress into the **⚡ Batch Runner** tab (with **⏹ Stop Batch** and **🎯 Rerun Failed Suites**), or click **⏰ Schedule Batch…** to export a runner script and register a Windows Scheduled Task (`schtasks`) or Cron job.
 - **Mode 2 — Merge into Single Unified Suite (`.json` / `.xlsx`)**:
-  - Combines all `TestCase`s from the selected files into one self-contained `.json` or `.xlsx` suite with sequentially renumbered `testCaseId`s (`1..N`) and optional source-filename prefixes (`[login] ...`).
+  - Combines all (or cherry-picked) `TestCase`s from the selected files into one self-contained `.json` or `.xlsx` suite with sequentially renumbered `testCaseId`s (`1..N`) and optional source-filename prefixes (`[login] ...`).
   - Automatically resolves and inlines `locators` and `data` so the merged suite is portable, renames colliding `testData` sheets while updating `dataSheetName` references, and reports any duplicate key or platform/engine warnings in the Build Summary.
+
+### Tag-Based Execution, Environment Profiles & Bulk Credential Scanner
+- **Tag Filtering (UI & CLI)**: Filter test cases by `tagNames` from the **🏷️ Quick Tag / Include Tags / Exclude** bar in the **✅ Test Cases** tab, inside **Master Batch Runner**, or via CLI (`--tags smoke,api --exclude-tags wip`).
+- **Environment Profiles (`DEV` / `QA` / `STAGING` / `PROD`)**: Manage named variable/baseUrl overrides in **Tools ➔ Environment Profiles…** (stored in `~/.nexttest/environments.json`), select the active profile from the status bar **Env:** dropdown, or pass `--env staging` in CLI.
+- **Bulk Credential Scanner & AES-GCM Decryptor**: In **Tools ➔ Password Encryptor & Secret Generator…** (`Ctrl+Alt+P`), decrypt `ENC:GCM:...` tokens directly on screen or switch to the **🔎 Bulk Suite Credential Scanner** tab to detect plaintext secrets across suite `data` and `TestStep`s and encrypt them in 1 click (with automatic `.bak` backup).
 
 ### 1-Click Swagger / OpenAPI & cURL Importer
 Accessible via **File ➔ Import Swagger / OpenAPI / cURL...** or **Workbenches ➔ Import Swagger / OpenAPI / cURL...** (Shortcut: `Ctrl+Alt+I`).
