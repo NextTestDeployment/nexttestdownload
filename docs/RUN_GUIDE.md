@@ -96,8 +96,8 @@ java -jar nexttest-desktop.jar --record Chrome http://127.0.0.1:3100 --output my
 
 #### 5. Running Parallel Suites from GUI
 1. Open NextTest.
-2. Go to menu `🧪 Test Runner → ⚡ Run Parallel Suites (JSON)…`.
-3. Select your `parallel-config.json`.
+2. Go to menu `🧪 Test Runner → ⚡ Run Parallel Suites (JSON)…` (if you already have a config file).
+3. Or use `🧩 Multi-Suite Builder & Batch Runner…` (`Ctrl+Shift+U` or `File → Create Multi-Suite / Merge Files…`) to visually multi-select `.json`, `.xlsx`, `.xls`, or `.feature` files (or an entire folder), reorder them, choose **Sequential (`1` thread)** or **Parallel (`2..16` threads)**, and click **▶ Save & Run All Suites Now** — or switch to **Merge into Single Unified Suite** to combine them into one `.json` or `.xlsx` suite.
 4. The runner executes in the background, logs progress in the **Developer Console**, and pops up an execution summary dialog with a direct button to open the HTML report in your browser.
 
 ---

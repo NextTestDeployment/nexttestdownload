@@ -311,7 +311,13 @@ Run NextTest from PowerShell, Bash, or CI task runners without opening GUI windo
 NextTest.bat --suite "sample-application\scenarios\01-browser-lifecycle-and-navigation.json" --headless --browser chrome --output-dir "target\reports" --report-formats html,junit
 ```
 
-### 8.2 GitHub Actions Pipeline Template (`.github/workflows/nexttest.yml`)
+### 8.2 Multi-Suite Builder & Batch Execution (`Ctrl+Shift+U`)
+When your automation grows into modular test files (e.g., `01-login.json`, `02-orders.xlsx`, `03-checkout.feature`), open **File ➔ Create Multi-Suite / Merge Files…** (or **Test Runner ➔ Multi-Suite Builder & Batch Runner…**, shortcut `Ctrl+Shift+U`):
+1. **Select Multiple Suites or a Folder**: Multi-select files (`Ctrl+Click` / `Shift+Click`) or scan a directory (companion locator/data JSON helpers are automatically skipped).
+2. **Master Batch Runner (Suite-of-Suites)**: Generate a reusable batch config (`threads: 1` for sequential or `threads > 1` for parallel execution) and click **▶ Save & Run All Suites Now** — ideal when combining mixed Selenium/Playwright suites or independent datasets.
+3. **Merge into Single Unified Suite**: Combine all test cases into one standalone `.json` or `.xlsx` file with auto-renumbered `testCaseId`s, inlined locators/data, and collision-safe data sheets.
+
+### 8.3 GitHub Actions Pipeline Template (`.github/workflows/nexttest.yml`)
 ```yaml
 name: NextTest Automation Pipeline
 

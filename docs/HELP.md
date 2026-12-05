@@ -128,6 +128,7 @@ The top navigation menu bar provides centralized control over all suite manageme
 | Menu Item | Shortcut | Description |
 | :--- | :--- | :--- |
 | **Load Test Suite (JSON)** | `Ctrl+O` | Launches file chooser to open any standard `.json` test suite. Parses metadata, test cases, steps, locators, and environment variables into the UI. |
+| **Create Multi-Suite / Merge Files…** | `Ctrl+Shift+U` | Opens the **Multi-Suite Builder & Batch Studio** to multi-select `.json`, `.xlsx`, `.xls`, or `.feature` files (or an entire folder), reorder them, save/run a sequential or parallel Master Batch Config, or merge all cases into one self-contained `.json` / `.xlsx` suite. |
 | **Open Excel Suite (.xlsx)** | `Ctrl+Shift+O` | Opens a multi-tab Microsoft Excel workbook containing `Config`, `TestCases`, `Steps`, `Locators`, and data sheets. Automatically converted in-memory. |
 | **Save Test Suite** | `Ctrl+S` | Saves modifications made in the Test Cases, Steps, or Locators grids back to the source file. |
 | **Export as JSON…** | `Ctrl+Shift+J` | Exports current in-memory test configuration to a formatted JSON document with indentation. |
@@ -146,6 +147,7 @@ The top navigation menu bar provides centralized control over all suite manageme
 | **Smart Test Execution (Failed Cases)** | `Ctrl+Shift+R` | Automatically isolates and re-runs only test cases that failed in the prior execution. |
 | **AI Self-Healing Review & Apply…** | `Ctrl+Shift+H` | Opens the Self-Healing review dialog to inspect healed selectors and accept/reject locator updates. |
 | **Running Browser & Tabs** | Submenu | Configures browser reuse behavior for consecutive test runs:<br>• **Run new script in new tab (on running browser)**: When checked, running a suite while a browser is already open executes in an isolated new tab.<br>• **Open Browser Command Behavior**:<br>&nbsp;&nbsp;- *Open new tab in same browser window* (`NEW_TAB`): `openBrowser___` commands open a new tab on existing browser, keeping current tab active and working as is.<br>&nbsp;&nbsp;- *Continue in same window* (`SAME_WINDOW`): Continues execution within the current browser window/tab.<br>&nbsp;&nbsp;- *Open new browser window* (`NEW_WINDOW`): Spawns a completely new window. |
+| **Multi-Suite Builder & Batch Runner…** | `Ctrl+Shift+U` | Visually select multiple test suite files or folders, reorder them, generate & run a sequential or parallel batch config, or merge them into one unified suite. |
 | **Run Parallel Suites (JSON)…** | — | Executes multiple test suite JSON files concurrently across worker threads. |
 | **Reset Test Script** | — | Clears the active in-memory test suite and resets the execution grid. |
 | **Open Developer Console** | — | Focuses the Developer Console tab showing JavaScript logs, exceptions, and runner stdout. |
@@ -400,6 +402,17 @@ An integrated, searchable offline documentation browser rendering Markdown guide
 ---
 
 ## 6. Specialized Dialogs & Subsystems
+
+### Multi-Suite Builder & Batch Studio
+Accessible via **File ➔ Create Multi-Suite / Merge Files…**, **Test Runner ➔ Multi-Suite Builder & Batch Runner…**, or **Workbenches ➔ Multi-Suite Builder & Batch Studio…** (Shortcut: `Ctrl+Shift+U`).
+- **Multi-File & Folder Selection**: Multi-select `.json`, `.xlsx`, `.xls`, and `.feature` files (`Ctrl+Click` / `Shift+Click`) or scan an entire folder (automatically skipping helper locator/data JSON files and Excel lock files). Reorder suites with **Up / Down** and toggle **Include** checkboxes.
+- **Mode 1 — Master Batch Runner (Suite-of-Suites, Recommended for Running Multiple Suites)**:
+  - Creates a reusable batch/parallel JSON config (`master-batch-config.json`) supporting **Sequential (`threads: 1`)** or **Parallel (`threads: 2..16`)** execution, browser selection, headless mode, and aggregated HTML report output.
+  - Supports mixed platforms, engines (Selenium & Playwright), and file formats cleanly because each child suite executes with its own isolated dataset and locators.
+  - Click **▶ Save & Run All Suites Now** to immediately execute all selected suites and inspect the combined HTML report.
+- **Mode 2 — Merge into Single Unified Suite (`.json` / `.xlsx`)**:
+  - Combines all `TestCase`s from the selected files into one self-contained `.json` or `.xlsx` suite with sequentially renumbered `testCaseId`s (`1..N`) and optional source-filename prefixes (`[login] ...`).
+  - Automatically resolves and inlines `locators` and `data` so the merged suite is portable, renames colliding `testData` sheets while updating `dataSheetName` references, and reports any duplicate key or platform/engine warnings in the Build Summary.
 
 ### 1-Click Swagger / OpenAPI & cURL Importer
 Accessible via **File ➔ Import Swagger / OpenAPI / cURL...** or **Workbenches ➔ Import Swagger / OpenAPI / cURL...** (Shortcut: `Ctrl+Alt+I`).
