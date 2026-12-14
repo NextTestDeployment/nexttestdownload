@@ -112,6 +112,7 @@ See [demo/student-registration/README.md](demo/student-registration/README.md) f
 ## Related references
 
 - [JSON suite schema and AI authoring rules](src/main/resources/com/nexttest/desktop/service/COMMANDS.md)
+- [Grouped command guides and scenarios (all 221 actions)](../docs/commands/README.md)
 - [Action and syntax catalog](src/main/resources/com/nexttest/desktop/service/nexttest-commands-help.md)
 - [Demo application index](demo/README.md)
 - [Root README](README.md)

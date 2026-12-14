@@ -1,6 +1,18 @@
 # NextTest Commands and AI Test Authoring Guide
 
-This is the concise suite-authoring reference loaded into the in-app AI assistant. The assistant also receives [`nexttest-commands-help.md`](nexttest-commands-help.md), which contains the extended action catalog. This guide describes the repository version; for a different installed release, prefer examples and `--help` output from that release.
+This is the concise suite-authoring reference loaded into the in-app AI assistant. The assistant also receives [`nexttest-commands-help.md`](nexttest-commands-help.md) and the grouped command & scenario guides under [`commands/`](commands/README.md) (covering all 221 catalog actions across 10 focused `.md` files). This guide describes the repository version; for a different installed release, prefer examples and `--help` output from that release.
+
+### Grouped Command Guides (`docs/commands/`)
+- [`commands/01-browser-windows-tabs-frames.md`](commands/01-browser-windows-tabs-frames.md) — Browser launch, tabs, popups, iframes, mobile viewport
+- [`commands/02-clicks-mouse-and-scrolling.md`](commands/02-clicks-mouse-and-scrolling.md) — Clicks, hover, drag-and-drop, parent-child clicks, scrolling
+- [`commands/03-forms-inputs-keys-dropdowns.md`](commands/03-forms-inputs-keys-dropdowns.md) — Inputs, encrypted passwords, keyboard keys, dropdowns, checkboxes, uploads
+- [`commands/04-assertions-text-and-elements.md`](commands/04-assertions-text-and-elements.md) — Text/URL/title/attribute assertions, counts, table sorting
+- [`commands/05-loops-conditions-and-flows.md`](commands/05-loops-conditions-and-flows.md) — `goto`, `loopStart`/`loopEnd`, `ElementExistsSetModule`/`ElementNotExistsSetModule` repeat loops, `CallFlow`
+- [`commands/06-variables-data-dates-and-directives.md`](commands/06-variables-data-dates-and-directives.md) — Module/case/step variables, `SetDate`, `!Gen->`, `!D->`, `!File->`, `!MTC->`
+- [`commands/07-alerts-screenshots-visual-and-cdp.md`](commands/07-alerts-screenshots-visual-and-cdp.md) — Alerts, screenshots, `validateVisualBaseline`, CDP mocking/throttling
+- [`commands/08-ocr-and-speech.md`](commands/08-ocr-and-speech.md) — `SetOcrSettings`, `ImageToText`, `ImageReadText`, `SetImageText`, `SpeakSelectedText`
+- [`commands/09-api-database-js-and-java.md`](commands/09-api-database-js-and-java.md) — `api-*`, JSONPath, SQL/MongoDB, `ExecuteScript*`, `ExecuteJavaMethod`, `ExecuteJar`, `AccessibilityAudit`
+- [`commands/10-platform-features-and-workbenches.md`](commands/10-platform-features-and-workbenches.md) — Cloud Grid, Locator Extractor, cURL/OpenAPI importers, Live Recorder, HTML Reports
 
 ### Source-of-truth order
 
