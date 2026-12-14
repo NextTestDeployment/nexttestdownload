@@ -411,6 +411,7 @@ NextTest ships with **43 JSON suites and 35 Microsoft Excel (.xlsx) workbooks** 
 | `20-verified-api-and-ui-actions` | Complete HTTP Methods Verification | `api-GET`, `api-POST`, `api-PUT`, `api-DELETE`, `api-PATCH` | `NextTest.bat --suite sample-application/scenarios/20-verified-api-and-ui-actions.json --headless` |
 | `21-accessibility-and-quality-audit` | Automated WCAG 2.1 AA & Asset Health | `checkaccessibility`, `validatebrokenlink`, `validatebrokenimage` | `NextTest.bat --suite sample-application/scenarios/21-accessibility-and-quality-audit.json --headless` |
 | `22-advanced-table-sorting-and-filters` | Data Grid Sort, Unique & Child Clicks | `validatesorted`, `validatenumbersorted`, `validatenotduplicate`, `count`, `parentchildclick` | `NextTest.bat --suite sample-application/scenarios/22-advanced-table-sorting-and-filters.json --headless` |
+| `23-ocr-settings-and-image-text` | OCR Settings & Image-to-Text Automation | `SetOcrSettings`, `ImageToText`, `SetImageText` | `NextTest.bat --suite sample-application/scenarios/23-ocr-settings-and-image-text.json --headless` |
 
 ---
 

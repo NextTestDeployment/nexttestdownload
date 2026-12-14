@@ -1,6 +1,17 @@
 # NextTest Commands and AI Test Authoring Guide
 
-This document describes the JSON test-suite format and the actions used by the NextTest Java runner. It is also loaded into the in-app AI assistant as reference context.
+This is the concise suite-authoring reference loaded into the in-app AI assistant. The assistant also receives [`nexttest-commands-help.md`](nexttest-commands-help.md), which contains the extended action catalog. This guide describes the repository version; for a different installed release, prefer examples and `--help` output from that release.
+
+### Source-of-truth order
+
+When details disagree, use these sources in order:
+
+1. The requested target application, user-provided requirements, and observed DOM/API/device details.
+2. A shipped scenario that matches the requested engine and platform.
+3. This suite schema and the extended action catalog.
+4. The runner implementation for the exact repository revision.
+
+Catalog membership alone does not prove that an action works with every engine, browser, OS, device, or configuration.
 
 ## Instructions for AI test generation
 
@@ -13,6 +24,8 @@ When asked to create or edit a test:
 5. Never copy a real password or API secret into a suite. Use suite data placeholders and tell the user what value they must provide securely before execution.
 6. Preserve valid JSON: double quotes, no comments, no trailing commas. Explain assumptions outside the JSON block.
 7. Do not claim a generated suite passed. It is only verified after it is loaded and run against the target app.
+8. Keep a generated suite minimal and readable. Add one action per step with a concise intent; avoid loops, scripts, database writes, or destructive actions unless the user requests them and the target is clearly a safe test environment.
+9. Treat screenshots as visual context, not proof of exact selectors, hidden state, API contracts, or expected values. Ask for DOM/API details or use supplied source and locator files when those details matter.
 
 The Java loader accepts JSON property names without regard to case. Use the lowercase field names shown below, except the test-case name field, which is conventionally `Case`. Keep action names as shown in working samples for readability.
 
@@ -60,7 +73,7 @@ The Java loader accepts JSON property names without regard to case. Use the lowe
 }
 ```
 
-This example uses the bundled CampusFlow sample app. Start it from the distribution’s `sample-application` directory with `npm install` (first run only) and `npm start`. The sample listens at `http://127.0.0.1:3100`.
+This example targets the local CampusFlow sample. In this repository, start it from `demo/student-registration/` with `npm install` (first run only) and `npm start`. Some packaged distributions use `sample-application/` for the same files. The sample listens at `http://127.0.0.1:3100`.
 
 ## JSON fields
 
@@ -173,6 +186,7 @@ Names are case-insensitive. The runner also normalizes whitespace, `_`, and `-` 
 | `setModuleTextValue` | `actualValue`: key, `value`: text | Stores suite-level data. |
 | `setModuleNumber` | `actualValue`: key, `value`: number | Stores numeric suite data. |
 | `incrementModuleNumber` | `actualValue`: key | Increments numeric suite data. |
+| `CallFlow` | `value`: flow ref (`flows/login.json#ValidLogin` or `#CaseName`); optional `locatorTypeValue`: inputs (`user=a;pass={{P}}`), `actualValue`: outputs (`token->authToken`) | Executes a reusable shared flow across `.json`, `.xlsx`, or `.feature` suites on the active session. |
 | `sleep` | `value`: milliseconds | Fixed delay. Prefer explicit waits for elements when possible. |
 
 ## Variable and data-file syntax
@@ -210,16 +224,17 @@ The bundled scenarios are the safest source for specialized configuration:
 
 | Scenario | Use it for |
 |---|---|
-| `sample-application/scenarios/01-browser-lifecycle-and-navigation.json` | Basic browser lifecycle and navigation. |
-| `sample-application/scenarios/01-admin-student-crud.json` | UI form workflow against CampusFlow. |
-| `sample-application/scenarios/04-jwt-api-and-protected-data.json` | API login and token chaining. |
-| `sample-application/scenarios/05-data-driven-campus-tables.json` | External data and row-driven tests. |
-| `sample-application/scenarios/06-complete-actions-master-suite.json` | Broad action examples; not a promise that every action was tested on every platform. |
-| `sample-application/scenarios/07-desktop-windows-calc-notepad.json` | Windows desktop/Appium configuration. Requires Windows Application Driver and desktop apps. |
-| `sample-application/scenarios/08-desktop-macos-calculator.json` | macOS desktop example; requires macOS and its driver. |
-| `sample-application/scenarios/09-mobile-android-calculator.json` | Android Appium example; requires an Appium server and Android device/emulator. |
-| `sample-application/scenarios/10-database-validation-suite.json` | Database query setup and SQL example. |
-| `sample-application/scenarios/06-javascript-and-script-files.json` | Browser JavaScript and script-file examples. |
+| `demo/student-registration/scenarios/01-browser-lifecycle-and-navigation.json` | Basic browser lifecycle and navigation. |
+| `demo/student-registration/scenarios/01-admin-student-crud.json` | UI form workflow against CampusFlow. Changes sample data; reset it before replay when needed. |
+| `demo/student-registration/scenarios/04-jwt-api-and-protected-data.json` | API login and token chaining. Uses local demo credentials. |
+| `demo/student-registration/scenarios/05-data-driven-campus-tables.json` | External data and row-driven tests. |
+| `demo/student-registration/scenarios/06-complete-actions-master-suite.json` | Broad action examples; not a promise that every action was tested on every platform. |
+| `demo/student-registration/scenarios/07-desktop-windows-calc-notepad.json` | Windows desktop example. Requires the matching Windows driver and desktop apps. |
+| `demo/student-registration/scenarios/08-desktop-macos-calculator.json` | macOS desktop example; requires macOS and its driver. |
+| `demo/student-registration/scenarios/09-mobile-android-calculator.json` | Android example; requires an Appium server and Android device/emulator. |
+| `demo/student-registration/scenarios/10-database-validation-suite.json` | Database query setup and SQL example; requires a configured database. |
+| `demo/student-registration/scenarios/06-javascript-and-script-files.json` | Browser JavaScript and script-file examples. |
+| `demo/student-registration/scenarios/23-ocr-settings-and-image-text.json` | OCR configuration (`SetOcrSettings`) before `ImageToText` / `SetImageText` and global defaults reset. |
 
 These are examples, not proof of compatibility with every browser, operating system, device, or database. Do not generate mobile or native desktop actions for a web-only request.
 
@@ -236,11 +251,20 @@ NextTest supports authenticated **AES-256-GCM** encryption for passwords, creden
 
 - **Placeholder**: Use `{{PASSWORD}}` in test steps (e.g. `value: "{{PASSWORD}}"`) or reference external data arrays.
 - **Encrypted Token Format**: `ENC:GCM:<Base64-12Byte-IV>:<Base64-CiphertextAndTag>`.
-- **Primary Action**: `enterEncryptedPassword` (aliases: `enterPassword`, `typePassword`, `sendEncryptedKeys`, `setEncryptedPassword`). Resolves `{{PASSWORD}}`, decrypts the ciphertext in memory, and types it into the element. Plaintext is never exposed in logs or reports (`••••••••`).
-- **REST API Auto-Decryption**: `api-GET`, `api-POST`, `api-PUT`, `api-DELETE`, and `api-PATCH` automatically decrypt embedded `ENC:GCM:...` tokens within URLs, HTTP headers, and JSON request bodies at transmission time.
-- **Built-in Master Key**: Out of the box, NextTest uses a built-in default master key (`NextTest$Enterprise#AES256*MasterKey!2026`) so encrypted suites run seamlessly across team members and CI/CD pipelines. Custom keys can be configured in **File ➔ Test Settings ➔ Security & Encryption** or via `NEXTTEST_ENCRYPTION_KEY`.
+- **Primary Action**: `enterEncryptedPassword` (aliases: `enterPassword`, `typePassword`, `sendEncryptedKeys`, `setEncryptedPassword`). It resolves the configured token and types the decrypted value into the element. Some views mask values, but do not assume every log, screenshot, report, API payload, or failure path is leak-free; review outputs before sharing them.
+- **REST API token handling**: Some API actions can resolve encrypted tokens in request data. Confirm the exact action behavior in a matching sample and protect reports and network traces as sensitive data.
+- **Key configuration and security**: The repository currently contains a built-in fallback encryption key. It is public and must not be treated as a secret or used to protect production credentials. Configure a private key through the supported application setting or `NEXTTEST_ENCRYPTION_KEY`; provision and rotate keys outside suite files. Encryption does not replace a secrets manager.
 - **Encryptor Tool**: Open **Tools ➔ Password Encryptor & Secret Generator…** (`Ctrl+Alt+P`) to encrypt passwords and copy tokens with one click.
-- **Sample Scenario**: See `sample-application/scenarios/19-encrypted-passwords-and-aes-gcm.json` and `.xlsx` as well as `sample-application/scenarios/20-verified-api-and-ui-actions.json` and `.xlsx`.
+- **Sample Scenario**: In this repository, see `demo/student-registration/scenarios/19-encrypted-passwords-and-aes-gcm.json` and `demo/student-registration/scenarios/20-verified-api-and-ui-actions.json`. Check the folder for available Excel counterparts; formats vary by scenario.
+
+## OCR Configuration & Image-to-Text (`SetOcrSettings`, `ImageToText`, `SetImageText`)
+
+- **Global Defaults (`File → Test Settings → OCR & Speech → Image recognition`)**: Configure default Tesseract executable, OCR language (`eng`, `eng+hin`, etc.), page segmentation (`Auto (3)`, `Single block (6)`, `Single line (7)`, `Single word (8)`, `Sparse text (11)`), and optional character whitelist. You can also save defaults from **Tools → Image to Text (OCR)**.
+- **Suite / Step Override (`SetOcrSettings`)**: Call `SetOcrSettings` (aliases: `SetImageTextSettings`, `ConfigureOcr`) before `ImageToText`, `ImageReadText`, or `SetImageText`:
+  - `value: "language=eng; psm=7; whitelist=0123456789"` (key=value format)
+  - `value: "{\"language\":\"eng\",\"psm\":\"6\",\"whitelist\":\"0123456789\"}"` (JSON format)
+  - `value: "reset"` (reverts suite overrides back to global Test Settings defaults)
+- **Extraction & Entry**: `ImageToText` / `ImageReadText` extracts text from the located image element into module variable `ImageToText`; `SetImageText` types `ImageToText` into the target input field.
 
 ## CLI execution
 
@@ -272,6 +296,6 @@ Before presenting a generated suite as ready:
 
 ## Catalog scope and evidence
 
-The NextTest runtime catalogue registers **214 actions, prefixes, and keyword directives** (200 core test execution actions, 3 dynamic syntax prefixes, 5 Java engine extensions, and 6 integrated platform capabilities) defined in `help-actions.json`. The Java runner is the implementation authority: `TestRunner.normalizeActionName`, `TestRunner.executeStep`, `TestRunner.executeExtended`, `DeviceDriverFactory`, and `PlaywrightTestRunner` determine accepted names, normalization rules, and platform support. Use exact shipped scenario samples for complex actions.
+The repository's help catalog lists 214 actions, prefixes, and keyword directives. This is a catalog count, not a promise that every item is available in every context. The Java runner is the implementation authority: `TestRunner.normalizeActionName`, `TestRunner.executeStep`, `TestRunner.executeExtended`, `DeviceDriverFactory`, and `PlaywrightTestRunner` determine accepted names, normalization rules, and platform support. Use an exact shipped scenario sample for complex actions and verify the target engine/platform before claiming compatibility.
 
 No AI-generated-suite pass rate or industry comparison is asserted by this guide. The self-healing benchmark in the source tests uses generated fixtures; it is not a live customer-app study. Any externally published benchmark must include its reproducible method, version, dataset, and limitations.

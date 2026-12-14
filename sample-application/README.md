@@ -1,59 +1,64 @@
-# CampusFlow student registration sample
+# CampusFlow sample application
 
-CampusFlow is a React and Node.js sample application for nexttest browser/API scenarios. It includes JWT login and role-aware student notes, classmate sharing, teacher review, and JSON-backed create/read/update/delete workflows.
+CampusFlow is a local React and Node.js application used by NextTest demonstration suites. It includes student, course, teacher, subject, fee, and study-note workflows with a JSON-backed API. It is intended for local learning and automation; it is not a production service.
 
-## Start
+## Requirements and startup
 
-Requires Node.js 18 or newer. From this directory:
+Use Node.js 18 or newer. From this directory:
 
 ```sh
 npm install
 npm start
 ```
 
-`npm start` builds the React client, creates the initial fixture files when needed, then starts the Node.js API and web app at `http://127.0.0.1:3100`.
+The `start` script builds the React client, creates the initial fixture files if they are missing, and starts the app at <http://127.0.0.1:3100/>. Keep this terminal open while running tests. Stop the server with `Ctrl+C`.
 
-## Demo logins
+For UI development with Vite hot reload, run `npm run dev`; this is separate from the built-client `npm start` workflow.
 
-All sample accounts use `CampusDemo!26`:
+## Demo accounts
 
-- Administrator: `admin@campus.test`
-- Teacher: `teacher@campus.test`
-- Student: `student1@campus.test` (students 1–30 have individual accounts)
+The local sample accounts share the demo password `CampusDemo!26`:
 
-## Initial data and reset
+| Role | Username |
+|---|---|
+| Administrator | `admin@campus.test` |
+| Teacher | `teacher@campus.test` |
+| Student | `student1@campus.test` |
 
-The app reads and writes `data/db.json`. `data/initial-data.json` is the pristine fixture. The student, course, teacher, subject, fee-payment, and study-note collections each contain 30 initial records. There are also an administrator, a teacher, and 30 student accounts.
+Student accounts `student1@campus.test` through `student30@campus.test` are seeded. These credentials are public test data; never reuse them for a real account.
 
-Restore every JSON record from the command line with:
+## Data persistence and reset
 
-```sh
-npm run reset-data
-```
+- Runtime data is stored in `data/db.json` and persists across restarts.
+- `data/initial-data.json` contains the seed fixture.
+- Restore the original data from this directory with:
 
-An administrator can also choose **Reset data** in the application header. All edits otherwise persist in `db.json` across restarts.
+  ```sh
+  npm run reset-data
+  ```
 
-## NextTest automated scenarios
+Some test scenarios create, edit, or delete records. Reset the data before replaying scenarios that expect the original state. Do not run destructive scenarios against data you need to keep.
 
-All scenarios are available in both **JSON (`.json`)** and **Excel (`.xlsx`)** in `scenarios/`:
+## Running NextTest scenarios
 
-- `01-admin-student-crud.json` — Add, edit, and delete a student registration.
-- `02-fee-grid-search.json` — Find a fee receipt in the payment ledger.
-- `03-student-notes-share-and-teacher-review.json` — Share a note, then submit teacher review.
-- `04-jwt-api-and-protected-data.json` — Authenticate against the REST API and chain JWT Bearer token.
-- `05-data-driven-campus-tables.json` — Data-driven iteration across student, course, and fee tables.
-- `06-complete-actions-master-suite.json` — Comprehensive integration master suite (UI, API, dynamic !D->, |{Index}|, auth chaining).
-- `13-desktop-notepad-calc-workflow.json` — Windows Notepad & Calculator cross-app workflow.
-- `14-desktop-notepad-focus-timer.json` — Window focus monitoring, focus timers, and validation.
-- `15-desktop-notepad-loop-logger.json` — Iterative loop logging with counter increments and text verification.
-- `16-api-login-and-multi-tab-data.json` — Full REST API authentication and querying all 7 CampusFlow modules (Summary, Students, Courses, Teachers, Subjects, Fees, Notes).
-- `17-scenario-with-api-testing.json` — Dual-format collection and automated test suite compatible with both the CLI runner and API Workbench.
-- `18-dynamic-locator-and-api-data-loop.json` — Dynamic locator resolution, data mapping, and API data loops.
-- `19-encrypted-passwords-and-aes-gcm.json` — AES-GCM 256-bit encrypted credential protection with `enterEncryptedPassword` and automatic API decryption.
-- `20-verified-api-and-ui-actions.json` — Complete end-to-end verification of REST API methods (`api-GET`, `api-POST`, `api-PUT`, `api-DELETE`, `api-PATCH`) and UI actions (`typeAppend`, `selectDropDownValue`, `scrollIntoView`, `switchToIFrame`, `acceptAlert`, `type`, `switchTab`, `takeScreenshot`, `clearAndSendKeys`, `refresh`, `mouseHover`, `validateVisualBaseline`).
+Open a suite from `scenarios/` in NextTest, verify the target URL and selected engine, then run it. JSON and Excel files are available for many scenarios; check the directory for the specific format you need. File names indicate the scenario focus, but not all files target the same platform or prerequisites.
 
-The `scenarios/` folder includes 40+ production-ready test suites in both JSON (`.json`) and Excel (`.xlsx`) formats covering web, mobile, desktop, visual, and REST API automation.
+Examples:
 
-## Security note
+| Scenario | What it exercises |
+|---|---|
+| `01-admin-student-crud.json` | Admin UI workflow for creating, updating, validating, and deleting a student. Modifies the fixture database. |
+| `02-fee-grid-search.json` | Search and filtering in the fee ledger. |
+| `04-jwt-api-and-protected-data.json` | REST login and authenticated API requests. |
+| `05-data-driven-campus-tables.json` | Data-driven UI checks across sample tables. |
+| `10-database-validation-suite.json` | Database validation example; requires a configured database connection. |
+| `09-mobile-android-calculator.json` | Android automation example; requires a configured Appium/device environment. |
+| `13-desktop-notepad-calc-workflow.json` | Windows desktop workflow; requires supported local Windows automation tooling. |
 
-This is a local automation fixture, not a production server. The development JWT secret and demo passwords are public. Set `JWT_SECRET` and replace the seed credentials before exposing any instance to a network. JSON file persistence is intended for predictable local test data, not concurrent production writes.
+The scenario folder contains additional examples. Inspect each suite's `platform`, `engine`, URLs, data files, and external dependencies before running it. A scenario file existing in the repository does not mean its target driver or service is installed on your machine.
+
+## API and security
+
+The sample API is served by the local app at port `3100`. Use the endpoints and payloads in the shipped scenarios or inspect the server implementation; do not infer API behavior from a scenario title alone.
+
+This development app uses public demo credentials and a development JWT secret. It has JSON-file persistence and is not designed for concurrent production use. Do not expose it to the public internet. Change the secrets and replace the data store before adapting it for any real deployment.

@@ -1,0 +1,148 @@
+{
+  "name": "23 OCR Settings & Image-to-Text Automation Suite",
+  "platform": "WEB",
+  "engine": "SELENIUM",
+  "description": "Demonstrates configuring Tesseract OCR settings (executable, language, page segmentation mode, character whitelist) at scenario level via SetOcrSettings before calling ImageToText and SetImageText, as well as resetting back to global Test Settings defaults.",
+  "data": {
+    "baseUrl": "http://127.0.0.1:3100"
+  },
+  "testCases": [
+    {
+      "testCaseId": "TC-OCR-01",
+      "Case": "Configure & Verify SetOcrSettings (key=value, JSON, and reset to global defaults)",
+      "isRun": true,
+      "hardStop": false,
+      "tagNames": ["ocr", "settings", "SetOcrSettings", "smoke"],
+      "testSteps": [
+        {
+          "steps": "1. Set OCR settings via key=value before calling ImageToText / SetImageText",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "language=eng; psm=7; whitelist=0123456789",
+          "isRun": true
+        },
+        {
+          "steps": "2. Verify active OCR language override is eng",
+          "action": "validateDataText",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "eng",
+          "actualValue": "ocrLanguage",
+          "isRun": true
+        },
+        {
+          "steps": "3. Verify active OCR page segmentation override is 7 (Single line)",
+          "action": "validateDataText",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "7",
+          "actualValue": "ocrPsm",
+          "isRun": true
+        },
+        {
+          "steps": "4. Verify active OCR character whitelist override is 0123456789",
+          "action": "validateDataText",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "0123456789",
+          "actualValue": "ocrWhitelist",
+          "isRun": true
+        },
+        {
+          "steps": "5. Override OCR settings using JSON format",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "{\"language\":\"eng+hin\",\"psm\":\"Single block (6)\",\"whitelist\":\"ABC123\"}",
+          "isRun": true
+        },
+        {
+          "steps": "6. Verify OCR language updated to eng+hin",
+          "action": "validateDataText",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "eng+hin",
+          "actualValue": "ocrLanguage",
+          "isRun": true
+        },
+        {
+          "steps": "7. Verify OCR page segmentation normalized to 6",
+          "action": "validateDataText",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "6",
+          "actualValue": "ocrPsm",
+          "isRun": true
+        },
+        {
+          "steps": "8. Reset OCR overrides back to global Test Settings defaults",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "reset",
+          "isRun": true
+        }
+      ]
+    },
+    {
+      "testCaseId": "TC-OCR-02",
+      "Case": "Run SetOcrSettings before ImageToText and SetImageText in Browser Flow",
+      "isRun": false,
+      "hardStop": false,
+      "tagNames": ["ocr", "ImageToText", "SetImageText", "browser"],
+      "testSteps": [
+        {
+          "steps": "1. Configure OCR settings before extracting text with ImageToText",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "language=eng; psm=7; whitelist=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.",
+          "isRun": true
+        },
+        {
+          "steps": "2. Open CampusFlow application in Chrome",
+          "action": "openBrowserChrome",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "${baseUrl}",
+          "isRun": true,
+          "hardStop": true
+        },
+        {
+          "steps": "3. Extract text from page badge / image element using configured Tesseract OCR",
+          "action": "ImageToText",
+          "locatorType": "css",
+          "locatorTypeValue": ".brand, h1, img",
+          "value": "",
+          "actualValue": "OcrText",
+          "isRun": true
+        },
+        {
+          "steps": "4. Enter extracted OCR text into target input field via SetImageText",
+          "action": "SetImageText",
+          "locatorType": "css",
+          "locatorTypeValue": "#login-email",
+          "value": "",
+          "isRun": true
+        },
+        {
+          "steps": "5. Reset OCR settings back to global Test Settings defaults",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "reset",
+          "isRun": true
+        },
+        {
+          "steps": "6. Close browser",
+          "action": "closeBrowser",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "",
+          "isRun": true
+        }
+      ]
+    }
+  ]
+}

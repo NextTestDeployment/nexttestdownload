@@ -1131,7 +1131,15 @@
           "isRun": true
         },
         {
-          "steps": "12. Optical character recognition ImageReadText (conditional)",
+          "steps": "12. Configure OCR settings before ImageToText / SetImageText",
+          "action": "SetOcrSettings",
+          "locatorType": "NA",
+          "locatorTypeValue": "NA",
+          "value": "language=eng; psm=7; whitelist=0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz@.",
+          "isRun": true
+        },
+        {
+          "steps": "13. Optical character recognition ImageReadText (conditional)",
           "action": "ImageReadText",
           "locatorType": "css",
           "locatorTypeValue": "img, logo, .brand",
@@ -1141,7 +1149,7 @@
           "isRun": true
         },
         {
-          "steps": "13. Optical character recognition ImageToText (conditional)",
+          "steps": "14. Optical character recognition ImageToText (conditional)",
           "action": "ImageToText",
           "locatorType": "css",
           "locatorTypeValue": "img, logo, .brand",
@@ -1151,7 +1159,7 @@
           "isRun": true
         },
         {
-          "steps": "14. Set text from OCR result SetImageText (conditional)",
+          "steps": "15. Set text from OCR result SetImageText (conditional)",
           "action": "SetImageText",
           "locatorType": "css",
           "locatorTypeValue": "#login-email",
