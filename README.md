@@ -23,6 +23,7 @@ NextTest is an autonomous, AI-assisted, cross-platform test automation platform 
 - `LICENSE` - Apache License 2.0 (100% free and open-source).
 - `sample-application/` - Complete Node.js / Express CampusFlow test target with scenario suites in both Excel (.xlsx) and JSON (.json) formats.
 - `version.v` - Current version descriptor (`1.0.0`).
+- `nexttest.properties` - User-editable configuration file (e.g., `recent.runs.max=10` to keep last 10, 15, or 20 recent suite runs).
 - `templates/ci-cd/` - Enterprise CI/CD pipeline automation templates (GitHub Actions, Jenkinsfile, GitLab CI).
 
 ## 🚀 Key Enterprise Capabilities
