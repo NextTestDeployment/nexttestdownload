@@ -1,7 +1,7 @@
 @echo off
 setlocal enabledelayedexpansion
 cd /d "%~dp0"
-set "VERSION=1.0.2"
+set "VERSION=1.1.0"
 if exist "%~dp0version.v" set /p VERSION=<"%~dp0version.v"
 set "VERSION=!VERSION: =!"
 set "TARGET_JAR=%~dp0nexttest-desktop-v!VERSION!.jar"

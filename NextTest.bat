@@ -13,7 +13,7 @@ if %ERRORLEVEL% neq 0 (
     exit /b 1
 )
 
-set "VERSION=1.0.2"
+set "VERSION=1.1.0"
 if exist "%~dp0version.v" (
     set /p VERSION=<"%~dp0version.v"
 )

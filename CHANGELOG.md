@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.1.0] - 2026-12-27
+
+### Added
+- **Recent File Runs (Last N Suites)**:
+  - Tracks recently executed test suite files (newest first, deduplicated, with status icon, browser, pass/total ratio, and timestamp) in `~/.nexttest/recent-files.json`.
+  - Accessible directly under **`File → Load Test Suite ▸`** (with `Browse Test Suite…` at the top and `Clear Recent Runs` at the bottom) and via the compact **`🕒 Recent ▾`** header dropdown.
+  - Added user-editable **`nexttest.properties`** (published alongside the app and bundled as a classpath fallback) with `recent.runs.max=10` so users can configure how many recent files to keep (e.g., 10, 15, 20; allowed range 1–100).
+- **Desktop Skip Case Button**:
+  - Added a desktop-only **Skip Case** button and `Ctrl+Shift+F5` shortcut to skip the currently running test case and continue with the next case.
+- **Global OCR Settings & Grouped Command Guides**:
+  - Added global OCR settings, `SetOcrSettings` action, scenario 23, and grouped markdown guides covering all 221 actions.
+
+---
+
 ## [1.0.2] - 2026-11-28
 
 ### Added
