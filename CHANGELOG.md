@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.2.0] - 2026-12-28
+
+### Added
+- **Built-In Browser Performance & API Load Testing Studio**:
+  - New **Performance & Load Testing Studio** dialog accessible from **`Tools`**, **`Workbenches ▾`**, and **`Home → More Tools ▾`** with JSON profile save/load and suite export.
+  - 6 built-in reusable actions wired across both **Selenium** and **Playwright** engines: `PerfInit`, `PerfRecordScreens`, `PerfMeasureScreens`, `PerfInteractiveCapture`, `PerfRunLoad`, and `PerfGenerateReport`.
+  - **Desktop-only interactive click & continue**: Shows a floating overlay labeled with the browser instance name, live API call count, and per-HTTP-method breakdown; waits strictly until the user clicks **"Done, continue the test"** (automatically skipped in non-desktop/CI runs).
+  - **All HTTP methods & `2xx` statuses**: Supports `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS` (with an optional read-only toggle) while keeping headers and request bodies strictly inside browser JS memory.
+  - **Parallel multi-browser & same-browser multi-instance runs**: Launch multiple independent browser windows concurrently (e.g., `Chrome: 5` → `Chrome #1`–`Chrome #5`, or mixed Chrome/Edge/Firefox), each with its own fresh session, independent login, overlay, and isolated report folder, plus a combined `multi-browser-summary-*.html` comparison report.
+  - **Clubbed Full Business Summary Report**: Generates `clubbed-business-summary-*.html` and Excel-ready `clubbed-api-summary-*.csv` combining all sessions with prioritized **"Where to Focus First"** guidance (`CRITICAL` / `HIGH` / `MEDIUM` / `OK`), while keeping all existing technical, business summary, and API timing reports untouched.
+
+---
+
 ## [1.1.0] - 2026-12-27
 
 ### Added
