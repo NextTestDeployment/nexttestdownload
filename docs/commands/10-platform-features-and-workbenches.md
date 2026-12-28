@@ -1,6 +1,6 @@
 # 10. Platform Features & Built-In Workbenches
 
-These 6 entries in the NextTest Action Catalog (`help-actions.json`) represent built-in studio workbenches, importers, recording tools, and reporting pipelines.
+These 7 entries in the NextTest Action Catalog (`help-actions.json`) represent built-in studio workbenches, importers, recording tools, and reporting pipelines.
 
 ## Features in This Group
 
@@ -11,6 +11,7 @@ These 6 entries in the NextTest Action Catalog (`help-actions.json`) represent b
 | `Import-cURL` | `File → Import Swagger / OpenAPI / cURL…` (`Ctrl+Alt+I`) | Parse `Copy as cURL` snippets (`-X`, `-H`, `-d`, `-u`, Bearer auth) into executable NextTest API steps. |
 | `Import-OpenAPI-Swagger` | `File` / `Workbenches → Import Swagger / OpenAPI / cURL…` (`Ctrl+Alt+I`) | Import OpenAPI 3.0/3.1 or Swagger 2.0 URL/JSON/YAML specs into parameterized API suites with `validateJPath` assertions. |
 | `LiveTestRecorder` | `Recording → Start Recording` (`Ctrl+R`) | Inject floating in-browser HUD (`● REC`, step counter, hover spy, 1-click assertions, pause/resume) to record UI flows. |
+| `PerformanceTestingStudio` | `Tools` / `Workbenches → ⚡ Performance & Load Testing Studio…` | Built-in browser-session performance & API load-testing studio with desktop interactive click-and-continue capture, all HTTP methods, same-browser parallel windows (e.g., 5× Chrome), JSON/Excel/Cucumber export, and clubbed business focus reports. |
 | `VisualReportingDashboard` | Automatic after CLI/batch runs (`target/nexttest-reports/nexttest-report.html`) | Generate air-gapped interactive HTML report with donut charts, latency waterfall, status filters (`PASS`, `FAIL`, `FLAKY`, `HEALED`), and trace copy. |
 
 ---

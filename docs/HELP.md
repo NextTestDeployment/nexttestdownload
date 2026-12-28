@@ -38,6 +38,20 @@ Use this view to inspect execution status and individual steps. A green overall 
 
 The Workbenches menu provides specialized tools such as API, database, mobile, and desktop workflows. Configure the relevant endpoint, credentials, driver, device, and environment first. Test against a disposable demo or test system when an operation can change data.
 
+### Recent File Runs (`File → Load Test Suite ▸`)
+
+NextTest remembers your recently executed test suite files (newest first, with status icon, browser, pass count, and timestamp) under **`File → Load Test Suite ▸`** and the compact **`🕒 Recent ▾`** header button. To keep more or fewer entries (e.g., 10, 15, or 20), edit `recent.runs.max=10` in **`nexttest.properties`** next to the application — edits apply immediately without restarting.
+
+### Performance & Load Testing Studio (`Tools → ⚡ Performance & Load Testing Studio…`)
+
+Run browser-session performance and API load tests without JMeter or k6 using built-in actions (`PerfInit`, `PerfRecordScreens`, `PerfMeasureScreens`, `PerfInteractiveCapture`, `PerfRunLoad`, `PerfGenerateReport`):
+
+- **Interactive Click & Continue (Desktop only):** Shows a floating overlay displaying captured API counts by HTTP method and waits until you click **Done, continue the test** (skipped automatically in CLI/CI runs).
+- **All HTTP Methods:** Captures and replays `GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `HEAD`, and `OPTIONS` (`2xx` responses) while keeping headers and request bodies strictly inside browser memory.
+- **Parallel Multi-Browser & Same-Browser Windows:** Set instance counts (e.g., `Chrome: 5`) to open 5 independent Chrome windows (`Chrome #1`–`Chrome #5`), each with its own login session and isolated report folder.
+- **Export Formats:** Save generated suites via **`📤 Export Suite ▾`** as **JSON (`.json`)**, **Excel (`.xlsx`)**, **Cucumber Feature (`.feature`)**, or **All Three**.
+- **Reports:** Keeps all existing reports (`performance-report-*.html`, `business-summary-*.html`, `api-report-*.html/.csv`, `multi-browser-summary-*.html`) and adds **`clubbed-business-summary-*.html`** & **`clubbed-api-summary-*.csv`** highlighting **Where to Focus First**. See [`commands/11-performance-and-load-testing.md`](commands/11-performance-and-load-testing.md).
+
 ### Global OCR Settings & Per-Suite `SetOcrSettings`
 
 In **File → Test Settings → OCR & Speech → Image recognition**, configure global defaults for **Tesseract executable**, **Default OCR language**, **Default page segmentation**, and **Default character whitelist**. These defaults apply to **Tools → Image to Text (OCR)** and automated `ImageToText`, `ImageReadText`, and `SetImageText` steps. To override them for a specific scenario before calling `ImageToText` / `SetImageText`, add a `SetOcrSettings` step (e.g. `Value: "language=eng; psm=7; whitelist=0123456789"`).

@@ -1,6 +1,6 @@
 # NextTest Commands and AI Test Authoring Guide
 
-This is the concise suite-authoring reference loaded into the in-app AI assistant. The assistant also receives [`nexttest-commands-help.md`](nexttest-commands-help.md) and the grouped command & scenario guides under [`commands/`](commands/README.md) (covering all 221 catalog actions across 10 focused `.md` files). This guide describes the repository version; for a different installed release, prefer examples and `--help` output from that release.
+This is the concise suite-authoring reference loaded into the in-app AI assistant. The assistant also receives [`nexttest-commands-help.md`](nexttest-commands-help.md) and the grouped command & scenario guides under [`commands/`](commands/README.md) (covering all 228 catalog actions across 11 focused `.md` files). This guide describes the repository version; for a different installed release, prefer examples and `--help` output from that release.
 
 ### Grouped Command Guides (`docs/commands/`)
 - [`commands/01-browser-windows-tabs-frames.md`](commands/01-browser-windows-tabs-frames.md) — Browser launch, tabs, popups, iframes, mobile viewport
@@ -12,7 +12,8 @@ This is the concise suite-authoring reference loaded into the in-app AI assistan
 - [`commands/07-alerts-screenshots-visual-and-cdp.md`](commands/07-alerts-screenshots-visual-and-cdp.md) — Alerts, screenshots, `validateVisualBaseline`, CDP mocking/throttling
 - [`commands/08-ocr-and-speech.md`](commands/08-ocr-and-speech.md) — `SetOcrSettings`, `ImageToText`, `ImageReadText`, `SetImageText`, `SpeakSelectedText`
 - [`commands/09-api-database-js-and-java.md`](commands/09-api-database-js-and-java.md) — `api-*`, JSONPath, SQL/MongoDB, `ExecuteScript*`, `ExecuteJavaMethod`, `ExecuteJar`, `AccessibilityAudit`
-- [`commands/10-platform-features-and-workbenches.md`](commands/10-platform-features-and-workbenches.md) — Cloud Grid, Locator Extractor, cURL/OpenAPI importers, Live Recorder, HTML Reports
+- [`commands/10-platform-features-and-workbenches.md`](commands/10-platform-features-and-workbenches.md) — Cloud Grid, Locator Extractor, cURL/OpenAPI importers, Live Recorder, Performance Studio, HTML Reports
+- [`commands/11-performance-and-load-testing.md`](commands/11-performance-and-load-testing.md) — `PerfInit`, `PerfRecordScreens`, `PerfMeasureScreens`, `PerfInteractiveCapture`, `PerfRunLoad`, `PerfGenerateReport` (all HTTP methods, Desktop Continue overlay, same-browser parallel windows, clubbed business summary)
 
 ### Source-of-truth order
 
