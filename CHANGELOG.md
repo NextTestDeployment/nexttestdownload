@@ -6,6 +6,28 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ---
 
+## [1.4.0] - 2026-12-30
+
+### Added
+- **Searchable Predefined Actions Dropdown in Excel Export**:
+  - Exported `.xlsx` workbooks now include an alphabetically sorted `Actions` catalog sheet and an Excel dropdown `DataValidation` on `Steps.Action` allowing users to search/pick predefined actions or enter custom actions freely.
+- **Configurable Failure Log Files**:
+  - Added `FailureLogManager` writing timestamped `failure-*.log` files for failing test steps, fatal engine errors, recorder startup failures, parallel CLI errors, and uncaught exceptions (with sensitive password masking).
+  - Keeps only the last `N` failure logs (default: `10`, range `1–1000`) in a configurable folder (default: `~/.nexttest/logs`), editable in both `nexttest.properties` (`failure.logs.dir`, `failure.logs.max`) and `File → Test Settings → General`.
+- **Browser & Engine Selection in Multi-Suite Builder & Batch Studio**:
+  - Added **Browser** and **Engine** selectors on the **Merge into Single Unified Suite** tab and an **Engine** selector (`Suite Default`, `Selenium`, `Playwright`) on the **Master Batch Runner** tab.
+- **Persistent Auto-Selection for Downloaded AI Engine & Model**:
+  - Downloading the Local LLM engine (`llama-4.2.0.jar`) or model (`.gguf`) now persists paths in `~/.nexttest/ai-config.properties`, sets `local` as the default provider, and auto-selects the downloaded model across restarts.
+
+### Fixed
+- **Duplicate Action Capture & Unwanted Clicks in Browser Recorder**:
+  - Removed the redundant `mousedown` listener, compared primary locators instead of combined fallback chains, restricted checkboxes and `<select>` elements to `change`, deduplicated rapid repeats and navigation URLs, reset in-page recorder state on fresh starts, and prevented duplicate fallback locators in the Recording table.
+  - Filtered out unwanted clicks on empty decorative elements with no `innerText`/`textContent` and not an image/accessible icon control.
+- **Browser Tab Reuse Across Sequential Test Suites**:
+  - When a browser is already open, suites without an open browser command (including `openUrl`) now continue in the current tab, while suites with an open browser command (`openBrowser*`, `openChrome*`, `openEdge*`, `openFirefox*`, etc.) open a new tab.
+
+---
+
 ## [1.2.0] - 2026-12-28
 
 ### Added
