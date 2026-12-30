@@ -1,0 +1,88 @@
+name: Publish GitHub Release
+
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build release assets and SHA-256 checksums
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f version.v ]; then
+            VERSION="$(tr -d '[:space:]' < version.v)"
+          else
+            VERSION="${GITHUB_REF_NAME#v}"
+          fi
+          TAG="${GITHUB_REF_NAME:-v${VERSION}}"
+          if [ "${GITHUB_EVENT_NAME}" = "workflow_dispatch" ]; then
+            TAG="v${VERSION}"
+          fi
+          echo "VERSION=${VERSION}" >> "$GITHUB_ENV"
+          echo "RELEASE_TAG=${TAG}" >> "$GITHUB_ENV"
+
+          rm -rf release_out release_assets
+          mkdir -p release_out/NextTest release_assets
+
+          # Merge slim chunks into the standalone executable JAR
+          PARTS=$(ls chunks/nexttest-desktop-v${VERSION}.part* 2>/dev/null | sort -V || true)
+          if [ -z "$PARTS" ]; then
+            PARTS=$(ls chunks/nexttest-desktop-*.part* | sort -V)
+          fi
+          cat $PARTS > release_out/NextTest/nexttest-desktop.jar
+          cp release_out/NextTest/nexttest-desktop.jar "release_assets/nexttest-desktop-v${VERSION}.jar"
+
+          # Copy launchers, config, docs, templates, and sample app
+          for item in version.v nexttest.properties NextTest.bat NextTest.ps1 nexttest.sh \
+                      Create-Desktop-Shortcut.bat Create-Desktop-Shortcut.ps1 \
+                      split-chunks.bat split-chunks.ps1 merge-chunks.bat merge-chunks.ps1 \
+                      nexttest.ico nexttest-desktop.ico nexttest.png nexttest-desktop.png \
+                      LICENSE CHANGELOG.md README.md docs sample-application templates; do
+            if [ -e "$item" ]; then
+              cp -r "$item" release_out/NextTest/
+            fi
+          done
+
+          # Create versioned ZIP + stable NextTest.zip for permanent /releases/latest/download/NextTest.zip links
+          (cd release_out && zip -r "../release_assets/NextTest-v${VERSION}.zip" NextTest)
+          cp "release_assets/NextTest-v${VERSION}.zip" release_assets/NextTest.zip
+
+          # Generate SHA-256 checksums for tamper verification
+          (cd release_assets && sha256sum NextTest.zip "NextTest-v${VERSION}.zip" "nexttest-desktop-v${VERSION}.jar" > SHA256SUMS.txt)
+          ls -lh release_assets/
+
+      - name: Publish GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ env.RELEASE_TAG }}
+          name: NextTest ${{ env.RELEASE_TAG }}
+          generate_release_notes: true
+          make_latest: 'true'
+          body: |
+            ## NextTest ${{ env.RELEASE_TAG }} Standalone Release
+
+            ### Direct Downloads
+            - **`NextTest.zip`** (Always points to latest release) — ready-to-run package with merged `nexttest-desktop.jar`, launchers, config, docs, and sample app.
+            - **`NextTest-v${{ env.VERSION }}.zip`** — pinned version archive.
+            - **`nexttest-desktop-v${{ env.VERSION }}.jar`** — standalone executable JAR (slim core; Playwright/LLM/DB drivers downloadable on demand from Test Settings).
+            - **`SHA256SUMS.txt`** — SHA-256 checksums to verify download integrity.
+
+            ### Quick Start
+            - Windows: extract `NextTest.zip` and double-click `NextTest.bat`
+            - macOS/Linux: `./nexttest.sh` (or `java -jar nexttest-desktop.jar`)
+          files: |
+            release_assets/NextTest.zip
+            release_assets/NextTest-v${{ env.VERSION }}.zip
+            release_assets/nexttest-desktop-v${{ env.VERSION }}.jar
+            release_assets/SHA256SUMS.txt
